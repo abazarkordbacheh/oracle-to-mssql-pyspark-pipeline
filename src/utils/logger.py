@@ -7,11 +7,10 @@ def setup_logger(name: str = "spark_etl", log_file: str = "pipeline.log", level=
     logger = logging.getLogger(name)
     logger.setLevel(level)
 
-    #Preventing duplicate handlers in case of multiple imports
+    # Preventing duplicate handlers in case of multiple imports
     if logger.handlers:
         return logger
-
-    # فرمت استاندارد با تاریخ، سطح لاگ و پیام
+    # Standard format with date log level, and message
     formatter = logging.Formatter(
         fmt="%(asctime)s | %(levelname)-8s | [%(name)s:%(funcName)s] - %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S"
